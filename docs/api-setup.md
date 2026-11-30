@@ -56,6 +56,19 @@ npm test --prefix examples/sdk
 
 [在 Link 文档中对照请求路径与字段](https://docs.aifast.link/reference/api-compatibility/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=setup_zh_fixture_result#sdk-offline-result)
 
+<a id="read-response"></a>
+
+### HTTP 200，为什么读不到文本？
+
+下载 [Chat 响应节选](../examples/sdk/chat-response.demo.json) 与 [Responses 响应节选](../examples/sdk/responses-output.demo.json)。在仓库根目录运行 `node examples/sdk/read-text.mjs`，预期输出：
+
+```text
+chat.completion: OK
+response: OK
+```
+
+两份 JSON 均为手工构造，不是线上响应。Chat 取第一个候选的消息文本；Responses 的首项在此是推理项，没有正文。遍历消息中的 `output_text` 片段才能得到完整的 OK。仅有工具调用或拒答时应另行处理，不应因没有普通文本就重发付费请求。[离线解析代码](../examples/sdk/read-text.mjs)只读取仓库内的文件，无需依赖或 Key。
+
 官方参数对照：Python 为 `base_url`、`max_retries=0`、`timeout=30.0`（秒）；Node 为 `baseURL`、`maxRetries: 0`、`timeout: 30000`（毫秒）。官方 SDK 的重试行为不等于业务自己的重试逻辑；排错时也应关闭调用外层的自动重试。
 
 依据：[OpenAI Node SDK](https://github.com/openai/openai-node)、[OpenAI Python SDK](https://github.com/openai/openai-python)。源码和本地模拟只证明客户端请求构造，不证明服务商可用性、模型身份或计费结果。

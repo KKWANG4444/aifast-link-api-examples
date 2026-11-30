@@ -1,0 +1,6 @@
+{
+  "object": "chat.completion",
+  "choices": [
+    { "index": 0, "message": { "role": "assistant", "content": "OK" }, "finish_reason": "stop" }
+  ]
+}

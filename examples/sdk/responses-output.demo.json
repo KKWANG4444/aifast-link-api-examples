@@ -1,0 +1,14 @@
+{
+  "object": "response",
+  "output": [
+    { "type": "reasoning", "id": "rs_demo", "summary": [] },
+    {
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        { "type": "output_text", "text": "O" },
+        { "type": "output_text", "text": "K" }
+      ]
+    }
+  ]
+}

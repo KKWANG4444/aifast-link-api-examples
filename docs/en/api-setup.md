@@ -54,6 +54,19 @@ The [three raw request records](../../examples/sdk/observed-requests.json), capt
 
 [Compare the paths and fields in Link Docs](https://docs.aifast.link/en/reference/api-compatibility/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=setup_en_fixture_result#sdk-offline-result)
 
+<a id="read-response"></a>
+
+### Why is there no text after HTTP 200?
+
+Download the [Chat excerpt](../../examples/sdk/chat-response.demo.json) and [Responses excerpt](../../examples/sdk/responses-output.demo.json). From the repository root, run `node examples/sdk/read-text.mjs`. Expected output:
+
+```text
+chat.completion: OK
+response: OK
+```
+
+These are hand-built fixtures, not live responses. Chat puts the first candidate's text in its message. The first Responses item in this example is a reasoning item; join the message's two `output_text` parts to get OK. Handle tool calls and refusals separately rather than retrying a paid request just because there is no ordinary text. The [offline reader](../../examples/sdk/read-text.mjs) uses only local files; no dependencies or key are needed.
+
 Official option mapping: Python uses `base_url`, `max_retries=0` and `timeout=30.0` (seconds); Node uses `baseURL`, `maxRetries: 0` and `timeout: 30000` (milliseconds). SDK retries are separate from application-level retries; disable the outer retry loop while diagnosing too.
 
 References: [OpenAI Node SDK](https://github.com/openai/openai-node) and [OpenAI Python SDK](https://github.com/openai/openai-python). Source and local fixtures establish request construction, not provider availability, model identity or billing behavior.
