@@ -17,6 +17,8 @@
 
 `model not found` 不一定表示拼写错误，也可能是当前 Key 的分组不可用，或客户端请求了不支持的协议。不要只看 HTTP 404，也不要不断重试同一个请求。
 
+先问：出错的是模型列表还是生成请求？如果是列表，不必先换模型。看[三次无 Key 请求的实测对照](https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=route_checks_zh#route-or-model)：文档域名返回 HTML 404，重复路径返回 JSON 404，正确地址在不带 Key 时返回 JSON 401。三个请求均未指定模型。
+
 1. **先核对实际请求地址。** OpenAI 兼容 Base URL 是 `https://www.aifast.link/v1`。最终路径不应出现 `/v1/v1`；收到 HTML 时，先排查是否误用了文档站、网页地址或重复端点。
 2. **用出错的同一个 Key 检查模型列表。** 按[接入文档的限时模型列表命令](api-setup.md#先做不生成内容的模型列表检查)读取 `/v1/models`，逐字核对 ID 的大小写和后缀。不要把 Key 发到 Issue，也不要用另一个账号的可见列表代替。
 3. **模型缺失时，核对分组而不是猜别名。** 检查该 Key 的模型权限、分组和套餐范围；Gemini 使用独立分组，不能假定 GPT / Claude 月卡可调用 Gemini。列表返回 401 时先解决认证，不把它当作“没有模型”。
