@@ -14,9 +14,11 @@ Link 提供 GPT、Claude、Gemini API 接入，以及按量使用和指定分组
 
 ## 先解决一个具体问题
 
+**Hermes 自定义端点填哪个地址？** 使用[命名 Provider 模板](docs/hermes-agent.md)时，`api` 填 `https://www.aifast.link/v1`。在仓库根目录运行 `node scripts/hermes-config.mjs`，将输出的 `expectedRequestUrl` 与 Hermes 实际请求路径对照。检查器只读取模板，无需 Key。[对照示例输出](https://docs.aifast.link/tools/hermes-agent/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_hermes_path#template-output) · [路径正确但返回 401](https://docs.aifast.link/tools/hermes-agent/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_hermes_auth#auth-check)。
+
 **GPT-6.2 Astra / Sol 已进入 Link 目录：** 精确 ID 为 `gpt-6.2-astra`、`gpt-6.2-sol`。2026-11-18 公开目录列出 Codex 稳定与专属分组，声明 `openai` 端点；这不是调用成功、Responses 或月卡资格的证明。[接入与分组核对](docs/gpt62-api.md) · [Link 实时模型详情与配置](https://docs.aifast.link/providers/openai-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_gpt62#gpt-6-2)。
 
-**curl 成功、SDK 却失败？** [用官方 Node SDK 离线查看请求](docs/api-setup.md#sdk-request-fixture)，对照 Chat 的 `messages` 与 Responses 的 `input`。不需要 Key，不调用模型；安装 SDK 时需要联网。
+**curl 成功、SDK 却失败？** [用官方 Node SDK 离线查看请求](docs/api-setup.md#sdk-request-fixture)，对照 Chat 的 `messages` 与 Responses 的 `input`。如果 HTTP 已返回 200，程序仍读不到文本，查看[同一段文字在两种响应 JSON 中的位置](https://docs.aifast.link/reference/api-compatibility/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_sdk_response#response-shape-check)。示例无需 Key，安装 SDK 时需要联网。
 
 **API 月卡到底省不省？** [一条命令比较 5／20／30 天和超额情形](docs/monthly-plan-vs-payg.md#compare-scenarios)，同时列出无钱包回退时无法完成的工作量。使用演示数据，不是套餐优惠承诺。
 
@@ -58,8 +60,6 @@ node --test
 Token 算例仅有一种输入单价和一种输出单价，不会自动区分缓存命中、缓存写入、长上下文阶梯或工具费用。存在这些计费项时应按账单分类核算，不能把结果当完整账单。
 
 ## 接入前先区分协议
-
-[Hermes Agent 命名 Provider 与无密钥检查](docs/hermes-agent.md)：完整 JSON 模板、独立密钥变量、Chat Completions 路径及辅助任务边界。运行 `node scripts/hermes-config.mjs` 只检查模板，不启动 Hermes、不改默认提供商、不发起模型请求。
 
 Codex 模板使用独立的 `aifast_link` Provider、Profile 和 `AIFAST_LINK_API_KEY`，不替换默认提供商。[下载模板与最小文件任务](examples/codex)后按指南核对；模板与离线测试不是模型调用成功的证明。
 
