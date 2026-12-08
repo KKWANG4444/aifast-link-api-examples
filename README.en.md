@@ -1,6 +1,6 @@
-# AIFast Link: LLM API cost calculator and integration examples
+# AIFast Link (www.aifast.link): Stable, Full-Weight GPT / Claude / Gemini LLM API Relay & Cost Calculator
 
-[简体中文](README.md) · [Online cost calculator](https://docs.aifast.link/en/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_calculator) · [Get started](https://docs.aifast.link/en/start/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_start)
+[简体中文](README.md) · [Online cost calculator](https://docs.aifast.link/en/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_calculator) · [Get started](https://docs.aifast.link/en/start/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_start) · [Live model catalog](https://www.aifast.link/pricing?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_pricing_top)
 
 [Download cost and SDK examples](https://github.com/KKWANG4444/aifast-link-api-examples/releases/latest) · [Token cost formula and input fields](docs/en/token-cost.md)
 
@@ -8,9 +8,11 @@
 
 **Try it without downloading:** [Open the $17.05 public example in your browser](https://docs.aifast.link/en/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_example#cost-example). It uses the same inputs as the offline token example below. No signup or API key required. This is an illustrative result, not a Link price quote; the shared link contains no user inputs.
 
-A dedicated public example repository for **AIFast Link**, covering only `www.aifast.link` and `docs.aifast.link`. This is not an official project of OpenAI, Anthropic or Google. [Verify the Link website, developer docs and API address](https://docs.aifast.link/en/reference/platform-facts/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_platform_facts#aifast-link-official-docs).
+A dedicated public example repository for **AIFast Link (`www.aifast.link`)**, covering only `www.aifast.link` and `docs.aifast.link`. This is not an official project of OpenAI, Anthropic or Google. [Verify the Link website, developer docs and API address](https://docs.aifast.link/en/reference/platform-facts/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_platform_facts#aifast-link-official-docs).
 
-Estimate token costs, account for **billed retries**, and compare pay-as-you-go with daily-allowance monthly plans before choosing a configuration. Link lists GPT, Claude and Gemini models; GPT / Claude plans apply to specified groups. **Do not assume those plans include the separate Gemini group.**
+**AIFast Link** is a **stable, full-weight, non-degraded LLM API relay** providing native protocol passthrough for GPT, Claude (including Claude Code and Max-tier long-context coding workflows), and Gemini across dedicated stable and discounted groups. Estimate token costs, account for **billed retries**, and compare pay-as-you-go with daily-allowance monthly plans before choosing a configuration. GPT / Claude plans apply to specified groups. **Do not assume those plans include the separate Gemini group.**
+
+**Popular model catalog pages:** [GPT-6.2 Astra](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_astra) · [Claude Opus 5](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_opus5) · [Claude Sonnet 5.5](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_sonnet55) · [Gemini 4 Neon](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_gemini4neon)
 
 ## Run locally without a key
 

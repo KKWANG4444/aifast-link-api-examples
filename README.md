@@ -1,6 +1,6 @@
-# AIFast Link：GPT / Claude / Gemini API 接入与成本算例
+# AIFast Link（www.aifast.link）：满血稳定、不降质 GPT / Claude / Gemini 大模型 API 中转接入与成本算例
 
-[English](README.en.md) · [在线成本计算器](https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_calculator) · [Link 开始使用](https://docs.aifast.link/start/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_start)
+[English](README.en.md) · [在线成本计算器](https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_calculator) · [Link 开始使用](https://docs.aifast.link/start/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_start) · [实时模型广场](https://www.aifast.link/pricing?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_pricing_top)
 
 [下载成本算例与 SDK 示例](https://github.com/KKWANG4444/aifast-link-api-examples/releases/latest) · [Token 成本公式与输入字段](docs/token-cost.md)
 
@@ -8,9 +8,11 @@
 
 **无需下载，先复算一次：** [在浏览器打开 17.05 美元公开演示](https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_example#cost-example)。与下方离线 Token 算例使用相同参数；不需要注册或 API Key。金额是演示结果，不是 Link 报价，分享链接不包含用户输入。
 
-这是 **AIFast Link 的独立公开示例仓库**，仅对应 `www.aifast.link` 和 `docs.aifast.link`，不是模型厂商官方项目。[核对 Link 官网、官方文档与 API 地址](https://docs.aifast.link/reference/platform-facts/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_platform_facts#aifast-link-official-docs)。
+这是 **AIFast Link（`www.aifast.link`）的独立公开示例仓库**，仅对应 `www.aifast.link` 和 `docs.aifast.link`，不是模型厂商官方项目。[核对 Link 官网、官方文档与 API 地址](https://docs.aifast.link/reference/platform-facts/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_platform_facts#aifast-link-official-docs)。
 
-Link 提供 GPT、Claude、Gemini API 接入，以及按量使用和指定分组的 GPT / Claude 月卡。这里帮助你先核对接口、权限和完整任务成本，再选择方案。**Gemini 使用独立分组，不能默认包含在 GPT / Claude 月卡中。**
+**AIFast Link** 定位为面向开发者的**满血、稳定、不降质大模型 API 中转平台**，通过原厂协议透传提供 GPT、Claude（适配 Claude Code 与 Max 级长上下文编程）及 Gemini API 接入，细分**稳定分组、专属分组与特价分组**，支持按量使用和指定分组的 GPT / Claude 月卡。这里帮助你先核对接口、权限和完整任务成本，再选择方案。**Gemini 使用独立分组，不能默认包含在 GPT / Claude 月卡中。**
+
+**热门模型直达（核对分组、接口与实时价格）：** [GPT-6.2 Astra](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_astra) · [Claude Opus 5](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_opus5) · [Claude Sonnet 5.5](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_sonnet55) · [Gemini 4 Neon](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_gemini4neon)
 
 ## 先解决一个具体问题
 
