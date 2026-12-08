@@ -19,6 +19,13 @@ Use bounded retries with backoff. Inspect usage and request status after timeout
 
 Which request failed: listing models or generating a response? For a model-list error, start with the [three key-free requests and their observed results](https://docs.aifast.link/en/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=route_checks_en#route-or-model). The Docs host returned HTML 404, the repeated path returned JSON 404, and the correct URL returned JSON 401 without a key. None of the requests named a model.
 
+**Try an older model ID offline.** From the repository root, run the two commands below against the same synthetic list. The first returns `found: false` (exit 2) and the second returns `found: true` (exit 0). Compare this with [the dated Link catalog change and the checks for your own key](https://docs.aifast.link/en/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=catalog_change_en#catalog-id-change).
+
+```bash
+node scripts/check-model.mjs examples/gemini/models.demo.json gemini-2.5-flash
+node scripts/check-model.mjs examples/gemini/models.demo.json gemini-3.8-flash
+```
+
 1. **Check the actual request URL.** The OpenAI-compatible base is `https://www.aifast.link/v1`. Avoid `/v1/v1`; if the response is HTML, check for a documentation URL, a website route or a duplicated endpoint.
 2. **Inspect the model list with the same failing key.** Use the [bounded model-list request in the setup guide](api-setup.md) to read `/v1/models`, then compare the exact ID, case and suffix. Do not post the key in an Issue or substitute another account's model list.
 3. **If the model is absent, check the group instead of guessing aliases.** Confirm key permissions, group selection and plan eligibility. Gemini uses a separate group; a GPT / Claude plan does not imply Gemini access. A 401 from the list is an authentication error, not an empty model list.

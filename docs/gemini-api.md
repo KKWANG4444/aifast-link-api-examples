@@ -2,13 +2,13 @@
 
 [English](en/gemini-api.md) · [返回仓库](../README.md) · [Link Gemini 完整教程](https://docs.aifast.link/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=gemini_zh_guide)
 
-本指南由 AIFast Link 运营方维护，不是 Google 官方项目。2026-11-12 核对了 Link 公开目录：Gemini 使用独立分组，声明 OpenAI 兼容和 Gemini 原生接口。**公开上架、下面的离线测试，都不等于你的 Key 有权限或模型已调用成功。** 没有执行带 Key 的付费验收。
+本指南由 AIFast Link 运营方维护。2026-12-08，[Link 公开目录](https://www.aifast.link/api/pricing?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=gemini_zh_catalog)列出 6 个 Gemini 模型 ID。其中 `gemini-3.8-flash` 和 `gemini-4-carbon` 均列在「Gemini 官方分组」与「Gemini 稳定分组」，声明 OpenAI 兼容和 Gemini 原生接口。请用自己的 Key 查询可见模型，再选择下方示例。本次核对了公开目录与离线示例，没有执行带 Key 的付费验收。
 
 ## gemini-4-carbon：先核对模型、分组和价格
 
 2026-11-12 的公开目录已列出 `gemini-4-carbon`，分组为 `Gemini`，声明接口为 `gemini` 和 `openai`，计费模式为 `tiered_expr`。[公开目录记录](../examples/gemini/catalog-observation.json)保留抓取时间、来源与响应哈希；这不是模型调用、身份或计费测试，也不是 Google 官方发布认证。
 
-使用 OpenAI 兼容客户端时，Base URL 为 `https://www.aifast.link/v1`，模型 ID 完整填写 `gemini-4-carbon`。先按下方步骤核对同一 Key 的模型权限，再决定是否发送请求。现有示例保留 `gemini-2.5-flash` 作为演示，不会自动替你切换模型。
+使用 OpenAI 兼容客户端时，Base URL 为 `https://www.aifast.link/v1`，模型 ID 完整填写 `gemini-4-carbon`。先按下方步骤核对同一 Key 的模型权限，再决定是否发送请求。现有示例保留 `gemini-3.8-flash` 作为演示，不会自动替你切换模型。
 
 [查看新型号接入说明](https://docs.aifast.link/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=carbon_zh#carbon) · [查看模型详情与当前价格](https://www.aifast.link/pricing/gemini-4-carbon?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=carbon_zh_pricing)
 
@@ -31,7 +31,7 @@ Google 官方兼容地址是 `https://generativelanguage.googleapis.com/v1beta/o
 Node.js 22 或以上，在仓库根目录运行。此步骤不读取环境变量、API Key，也不联网。
 
 ```bash
-node scripts/check-model.mjs examples/gemini/models.demo.json gemini-2.5-flash
+node scripts/check-model.mjs examples/gemini/models.demo.json gemini-3.8-flash
 ```
 
 预期输出：
@@ -40,7 +40,7 @@ node scripts/check-model.mjs examples/gemini/models.demo.json gemini-2.5-flash
 {"found":true,"checkedModelCount":1,"scope":"local-snapshot-only"}
 ```
 
-[models.demo.json](../examples/gemini/models.demo.json) 是人为构造的测试数据，**不是当前账号返回结果**。改成 `gemini-2.5-Flash` 应得到 `found:false`、退出码 2，证明大小写必须匹配。退出码 0 只表示本地快照包含这个 ID；退出码 1 表示输入无效，不能当作“模型不存在”。
+[models.demo.json](../examples/gemini/models.demo.json) 是人为构造的测试数据，**不是当前账号返回结果**。改成 `gemini-3.8-Flash` 应得到 `found:false`、退出码 2，证明大小写必须匹配。退出码 0 只表示本地快照包含这个 ID；退出码 1 表示输入无效，不能当作“模型不存在”。
 
 实际排查时，用同一个 Key、域名和分组查询 `/v1/models`，只保留 JSON 的 `data[].id` 并存到仓库外的私有文件，再替换命令的文件路径。不要把 Authorization、Cookie、Key、用户提示词或真实账号文件提交到 GitHub。工具拒绝 HTML、错误对象、价格目录和超过 1 MiB 的文件，不会替你自动脱敏。
 

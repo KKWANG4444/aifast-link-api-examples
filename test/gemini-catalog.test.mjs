@@ -28,6 +28,6 @@ for (const prefix of ['', 'en/']) {
     assert.ok(text.includes('https://www.aifast.link/pricing/gemini-4-carbon?'));
     assert.doesNotMatch(text, /aifast\.(hk|club)/);
     const request = JSON.parse(await readFile(new URL('../examples/gemini/chat-request.json', import.meta.url), 'utf8'));
-    assert.equal(request.model, 'gemini-2.5-flash');
+    assert.equal(request.model, 'gemini-3.8-flash');
   });
 }
