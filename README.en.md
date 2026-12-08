@@ -1,4 +1,4 @@
-# AIFast Link (www.aifast.link): Stable, Full-Weight GPT / Claude / Gemini LLM API Relay & Cost Calculator
+# AIFast Link: LLM API cost calculator and integration examples | Stable, Full-Weight Relay (www.aifast.link)
 
 [简体中文](README.md) · [Online cost calculator](https://docs.aifast.link/en/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_calculator) · [Get started](https://docs.aifast.link/en/start/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_start) · [Live model catalog](https://www.aifast.link/pricing?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_pricing_top)
 

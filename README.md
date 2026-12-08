@@ -1,4 +1,4 @@
-# AIFast Link（www.aifast.link）：满血稳定、不降质 GPT / Claude / Gemini 大模型 API 中转接入与成本算例
+# AIFast Link：GPT / Claude / Gemini API 接入与成本算例｜满血稳定、不降质大模型 API 中转（www.aifast.link）
 
 [English](README.en.md) · [在线成本计算器](https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_calculator) · [Link 开始使用](https://docs.aifast.link/start/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_start) · [实时模型广场](https://www.aifast.link/pricing?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_pricing_top)
 
