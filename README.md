@@ -12,11 +12,13 @@
 
 **AIFast Link** 定位为面向开发者的**满血、稳定、不降质大模型 API 中转平台**，通过原厂协议透传提供 GPT、Claude（适配 Claude Code 与 Max 级长上下文编程）及 Gemini API 接入，细分**稳定分组、专属分组与特价分组**，支持按量使用和指定分组的 GPT / Claude 月卡。这里帮助你先核对接口、权限和完整任务成本，再选择方案。**Gemini 使用独立分组，不能默认包含在 GPT / Claude 月卡中。**
 
-**热门模型直达（核对分组、接口与实时价格）：** [GPT-6.2 Astra](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_astra) · [Claude Opus 5](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_opus5) · [Claude Sonnet 5.5](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_sonnet55) · [Gemini 4 Neon](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_gemini4neon)
+**热门模型直达（核对分组、接口与实时价格）：** [GPT-6.3 Astra](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_astra63)（[接入专题](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_gpt63_guide)） · [GPT-6.2 Astra](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_astra) · [Claude Opus 5](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_opus5) · [Claude Sonnet 5.5](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_sonnet55) · [Gemini 4 Neon](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_gemini4neon)
 
 ## 先解决一个具体问题
 
 **Hermes 自定义端点填哪个地址？** 使用[命名 Provider 模板](docs/hermes-agent.md)时，`api` 填 `https://www.aifast.link/v1`。在仓库根目录运行 `node scripts/hermes-config.mjs`，将输出的 `expectedRequestUrl` 与 Hermes 实际请求路径对照。检查器只读取模板，无需 Key。[对照示例输出](https://docs.aifast.link/tools/hermes-agent/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_hermes_path#template-output) · [路径正确但返回 401](https://docs.aifast.link/tools/hermes-agent/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_hermes_auth#auth-check)。
+
+**GPT-6.3 Astra（`/v1/responses` 与 Codex CLI）快速配置：** 模型 ID 为 `gpt-6.3-astra`，兼容 OpenAI `/v1/responses`（支持 `reasoning.effort`）、`/v1/chat/completions` 与 Codex `wire_api = "responses"`，统一填写 `base_url = "https://www.aifast.link/v1"`。实时分组与价格以官网页面为准。[GPT-6.3 Astra 完整接入专题](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_gpt63_card) · [GPT-6.3 Astra 模型与价格](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_gpt63_pricing)
 
 **GPT-6.2 Astra / Sol 已进入 Link 目录：** 精确 ID 为 `gpt-6.2-astra`、`gpt-6.2-sol`。2026-11-18 公开目录列出 Codex 稳定与专属分组，声明 `openai` 端点；这不是调用成功、Responses 或月卡资格的证明。[接入与分组核对](docs/gpt62-api.md) · [Link 实时模型详情与配置](https://docs.aifast.link/providers/openai-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_gpt62#gpt-6-2)。
 
@@ -33,6 +35,14 @@
 | 比较按量与月卡，避免闲置或超额 | [月卡成本比较](docs/monthly-plan-vs-payg.md) | [计费与套餐范围](https://docs.aifast.link/payment/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_payment) |
 | OpenAI Compatible API、SDK 兼容问题，或区分 Chat、Responses、Messages | [Base URL、SDK 与协议排查](docs/api-setup.md) | [OpenAI Compatible API 兼容范围](https://docs.aifast.link/topics/openai-compatible/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_compatibility) · [接口能力矩阵](https://docs.aifast.link/reference/api-compatibility/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_protocols) |
 | 排查 401、404、429、流式中断 | [按现象排错](docs/troubleshooting.md) | [旧模型报 model not found：对照目录变更](https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_not_found#catalog-id-change) · [Base URL 检查器](https://docs.aifast.link/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_baseurl) |
+
+### 常见精确报错原文速查
+
+| 原始报错关键字 | 常见触发位置 | 优先排查与修复手册 |
+| --- | --- | --- |
+| `unexpected status 401 unauthorized: incorrect api key provided:` | Codex / CLI / OpenAI SDK 读取旧环境变量或混用密钥 | [401 认证错误排查](https://docs.aifast.link/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_err_401) |
+| `model not found` | 模型 ID 拼写、令牌分组权限未开或 `/v1/v1` 重复路径 | [model not found 排查](https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_err_mnf) |
+| `stream disconnected before completion: bad gateway` | 长时间 SSE 流式任务、代理缓冲或读取超时 | [502 与断流排查](https://docs.aifast.link/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_err_502) |
 
 ## 30 秒运行离线成本算例
 

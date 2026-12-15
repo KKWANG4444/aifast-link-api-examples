@@ -4,11 +4,13 @@
 
 | Symptom | Check first | Do not assume |
 | --- | --- | --- |
+| `unexpected status 401 unauthorized: incorrect api key provided:` | Check whether Codex or SDK loads a stale env var or another provider key; test `/v1/models` with `curl` first | Do not auto-retry on 401 or publish full keys |
 | 401 | Link key validity, protocol-specific authentication, disabled keys | Authentication failure is not proof of an outage |
 | 404 or HTML | Final path, duplicated `/v1`, website URL versus API URL | Replacing keys cannot repair a wrong path |
 | Model not found | Exact account-visible ID and eligible group | A public listing does not grant every key access |
 | 429 | Balance, daily allowance, concurrency, rate limits and error details | Do not retry indefinitely or assume rate limiting alone |
 | 502 / 503 / timeout | Request ID, gateway status and billing records | Client timeout does not prove no execution or no charge |
+| `stream disconnected before completion: bad gateway` | Compare short `stream: false` vs `stream: true` requests, check last SSE event and layered timeouts | A single dropped stream is not proof of model downgrade |
 | Interrupted SSE | Client version, proxy timeout, completion event and final usage | Partial output is not a completed task |
 
 Use bounded retries with backoff. Inspect usage and request status after timeouts to avoid duplicate charges. Remove credentials, cookies, private prompts and account details before sharing diagnostics.
@@ -34,4 +36,4 @@ node scripts/check-model.mjs examples/gemini/models.demo.json gemini-3.8-flash
 
 [Link model-not-found checklist](https://docs.aifast.link/en/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_model_not_found) · [Protocol compatibility matrix](https://docs.aifast.link/en/reference/api-compatibility/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_protocols)
 
-[Base URL checker](https://docs.aifast.link/en/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_baseurl) · [Link troubleshooting guide](https://docs.aifast.link/en/troubleshooting/api-errors/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_guide)
+[Base URL checker](https://docs.aifast.link/en/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_baseurl) · [401 invalid API key guide](https://docs.aifast.link/en/troubleshooting/401-invalid-api-key/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_401) · [502 stream disconnected guide](https://docs.aifast.link/en/troubleshooting/502-stream-disconnected/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_502) · [Link troubleshooting guide](https://docs.aifast.link/en/troubleshooting/api-errors/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=errors_en_guide)
