@@ -4,7 +4,7 @@
 
 [下载成本算例与 SDK 示例](https://github.com/KKWANG4444/aifast-link-api-examples/releases/latest) · [Token 成本公式与输入字段](docs/token-cost.md)
 
-**目录同步：** 2026-11-22 已复核 Link 文档目录包含 GPT-6.2 Astra / Sol 与 Gemini 4 Carbon / Hydrogen 的公开入口。下方无密钥目录快照仍保留各自原始采集日期；目录存在不等于账号权限、调用成功或套餐适用。
+**目录同步（2026-12-22）：** 已复核 Link 公开目录包含 Claude Opus 5.6（`claude-opus-5-6`）、Claude Sonnet 5.6（`claude-sonnet-5-6`）、GPT-6.3 Astra（`gpt-6.3-astra`），以及 GPT-6.2 Astra / Sol 与 Gemini 4 Carbon / Hydrogen 的公开入口。下方无密钥目录快照仍保留各自原始采集日期；目录存在不等于账号权限、调用成功或套餐适用。
 
 **无需下载，先复算一次：** [在浏览器打开 17.05 美元公开演示](https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_example#cost-example)。与下方离线 Token 算例使用相同参数；不需要注册或 API Key。金额是演示结果，不是 Link 报价，分享链接不包含用户输入。
 
@@ -15,6 +15,41 @@
 **热门模型直达（核对分组、接口与实时价格）：** [GPT-6.3 Astra](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_astra63)（[接入专题](https://docs.aifast.link/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_gpt63_guide)） · [GPT-6.2 Astra](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_astra) · [Claude Opus 5](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_opus5) · [Claude Opus 5.6](https://www.aifast.link/pricing/claude-opus-5-6?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_opus56) · [Claude Sonnet 5.6](https://www.aifast.link/pricing/claude-sonnet-5-6?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_sonnet56) · [Claude Sonnet 5.5](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_sonnet55) · [Gemini 4 Neon](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_gemini4neon)
 
 Claude Opus 5.6（`claude-opus-5-6`）和 Claude Sonnet 5.6（`claude-sonnet-5-6`）均列在 Link 的 Claude Code 稳定、专属分组。对比成本时固定分组和任务，分别记录输入、输出、缓存和重试。月卡是否抵扣要看套餐和实际用量记录。 [Claude 5.6 分组与接口核对](https://docs.aifast.link/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=claude56-examples-zh#claude-5-6)
+
+## 1 分钟复制可用配置（Claude Code / Codex / OpenAI SDK）
+
+**Claude Code（`claude-sonnet-5-6` / `claude-opus-5-6`，注意不要加 `/v1`）：**
+
+```bash
+export ANTHROPIC_BASE_URL="https://www.aifast.link"
+export ANTHROPIC_AUTH_TOKEN="你的_AIFast_Link_API_Key"
+export ANTHROPIC_MODEL="claude-sonnet-5-6"
+```
+
+**Codex CLI（`gpt-6.3-astra`，`~/.codex/config.toml`）：**
+
+```toml
+model_provider = "aifast_link"
+model = "gpt-6.3-astra"
+[model_providers.aifast_link]
+name = "AIFast Link"
+base_url = "https://www.aifast.link/v1"
+wire_api = "responses"
+requires_openai_auth = true
+```
+
+**Python OpenAI SDK（`https://www.aifast.link/v1`）：**
+
+```python
+import os
+from openai import OpenAI
+
+client = OpenAI(base_url="https://www.aifast.link/v1", api_key=os.environ["AIFAST_LINK_API_KEY"])
+resp = client.responses.create(model="gpt-6.3-astra", input="用一句话说明 HTTP 429 退避策略")
+print(resp.output_text)
+```
+
+> 正式接入前建议先用临时限额 Key 打开 [AIFast Link 在线模型质量检测](https://docs.aifast.link/model-check/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_check) 核对协议、SSE 与工具调用，并在 [按量与 30 天月卡计费说明](https://docs.aifast.link/payment/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_billing_top) 确认适用分组。
 
 ## 先解决一个具体问题
 
@@ -36,7 +71,7 @@ Claude Opus 5.6（`claude-opus-5-6`）和 Claude Sonnet 5.6（`claude-sonnet-5-6
 | 计算 Token 与已计费重试成本 | [成本公式与可运行算例](docs/token-cost.md) | [浏览器计算器](https://docs.aifast.link/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_token) |
 | 比较按量与月卡，避免闲置或超额 | [月卡成本比较](docs/monthly-plan-vs-payg.md) | [计费与套餐范围](https://docs.aifast.link/payment/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_payment) |
 | OpenAI Compatible API、SDK 兼容问题，或区分 Chat、Responses、Messages | [Base URL、SDK 与协议排查](docs/api-setup.md) | [OpenAI Compatible API 兼容范围](https://docs.aifast.link/topics/openai-compatible/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_compatibility) · [接口能力矩阵](https://docs.aifast.link/reference/api-compatibility/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_protocols) |
-| 排查 401、404、429、流式中断 | [按现象排错](docs/troubleshooting.md) | [旧模型报 model not found：对照目录变更](https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_not_found#catalog-id-change) · [Base URL 检查器](https://docs.aifast.link/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_baseurl) |
+| 排查 401、404、429、流式中断或做在线模型兼容检测 | [按现象排错](docs/troubleshooting.md) | [在线模型质量检测](https://docs.aifast.link/model-check/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_table_model_check) · [旧模型报 model not found：对照目录变更](https://docs.aifast.link/troubleshooting/model-not-found/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_model_not_found#catalog-id-change) · [Base URL 检查器](https://docs.aifast.link/tools/base-url-checker/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_zh_baseurl) |
 
 ### 常见精确报错原文速查
 

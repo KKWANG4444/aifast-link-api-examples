@@ -4,7 +4,7 @@
 
 [Download cost and SDK examples](https://github.com/KKWANG4444/aifast-link-api-examples/releases/latest) · [Token cost formula and input fields](docs/en/token-cost.md)
 
-**Catalog sync:** On November 22, 2026, the Link documentation catalog was rechecked for public entries for GPT-6.2 Astra / Sol and Gemini 4 Carbon / Hydrogen. The key-free catalog snapshots below retain their original capture dates; listing a model does not prove account access, a successful call or plan eligibility.
+**Catalog sync (2026-12-22):** Rechecked public Link catalog entries for Claude Opus 5.6 (`claude-opus-5-6`), Claude Sonnet 5.6 (`claude-sonnet-5-6`), GPT-6.3 Astra (`gpt-6.3-astra`), plus GPT-6.2 Astra / Sol and Gemini 4 Carbon / Hydrogen. The key-free catalog snapshots below retain their original capture dates; listing a model does not prove account access, a successful call or plan eligibility.
 
 **Try it without downloading:** [Open the $17.05 public example in your browser](https://docs.aifast.link/en/tools/api-cost-calculator/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_example#cost-example). It uses the same inputs as the offline token example below. No signup or API key required. This is an illustrative result, not a Link price quote; the shared link contains no user inputs.
 
@@ -15,6 +15,30 @@ A dedicated public example repository for **AIFast Link (`www.aifast.link`)**, c
 **Popular model catalog pages:** [GPT-6.3 Astra](https://www.aifast.link/pricing/gpt-6.3-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_astra63) ([Setup Guide](https://docs.aifast.link/en/guides/gpt-6-3-astra-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_gpt63_guide)) · [GPT-6.2 Astra](https://www.aifast.link/pricing/gpt-6.2-astra?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_astra) · [Claude Opus 5](https://www.aifast.link/pricing/claude-opus-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_opus5) · [Claude Opus 5.6](https://www.aifast.link/pricing/claude-opus-5-6?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_opus56) · [Claude Sonnet 5.6](https://www.aifast.link/pricing/claude-sonnet-5-6?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_sonnet56) · [Claude Sonnet 5.5](https://www.aifast.link/pricing/claude-sonnet-5-5?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_sonnet55) · [Gemini 4 Neon](https://www.aifast.link/pricing/gemini-4-neon?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_gemini4neon)
 
 Link lists Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`) in the stable and dedicated Claude Code groups. Compare input, output, caching and retries for the same task and group. Verify plan coverage against your usage records. [Claude 5.6 group and endpoint checks](https://docs.aifast.link/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=claude56-examples-en#claude-5-6)
+
+## Copy-paste minimal configs (Claude Code / Codex / Python SDK)
+
+**Claude Code (`claude-sonnet-5-6` / `claude-opus-5-6`, do not append `/v1`):**
+
+```bash
+export ANTHROPIC_BASE_URL="https://www.aifast.link"
+export ANTHROPIC_AUTH_TOKEN="YOUR_AIFAST_LINK_API_KEY"
+export ANTHROPIC_MODEL="claude-sonnet-5-6"
+```
+
+**Codex CLI (`gpt-6.3-astra`, `~/.codex/config.toml`):**
+
+```toml
+model_provider = "aifast_link"
+model = "gpt-6.3-astra"
+[model_providers.aifast_link]
+name = "AIFast Link"
+base_url = "https://www.aifast.link/v1"
+wire_api = "responses"
+requires_openai_auth = true
+```
+
+> Before rolling out to production, run a temporary capped key through the [AIFast Link online model quality check](https://docs.aifast.link/en/model-check/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_model_check) and review [pay-as-you-go vs. 30-day monthly plan rules](https://docs.aifast.link/en/payment/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=readme_en_billing_top).
 
 ## Run locally without a key
 
