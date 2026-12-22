@@ -4,6 +4,10 @@
 
 For AIFast Link only. Configuration references reviewed on November 3, 2026. These are templates, not successful request records. Downloading and validating JSON requires no API key; starting a client task or sending a real request may incur charges.
 
+## Claude Opus 5.6 / Sonnet 5.6 · 2026-12-22
+
+For the Messages template below, set the model to `claude-opus-5-6` or `claude-sonnet-5-6`. Confirm the exact ID with the same Link key using `/v1/models`. Both are listed for the stable and dedicated Claude Code groups; the catalog does not establish plan coverage or a successful call. [Claude 5.6 group and endpoint checks](https://docs.aifast.link/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=claude56-examples-en#claude-5-6)
+
 ## Download and review
 
 - [Configuration without credentials](../../examples/claude-code/settings.template.json): contains the Link origin and a model placeholder. Merge only the necessary fields according to the official configuration guide; preserve existing settings.
