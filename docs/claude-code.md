@@ -4,6 +4,10 @@
 
 本页只对应 AIFast Link。2026-11-03 核对官方配置说明，模板是待填示例，不是成功调用记录。下载、JSON 校验不需要 API Key；启动客户端或发送真实请求可能产生费用。
 
+## Claude Opus 5.6 / Sonnet 5.6 · 2026-12-22
+
+使用下面的 Messages 模板时，模型填 `claude-opus-5-6` 或 `claude-sonnet-5-6`。用同一把 Link Key 查 `/v1/models`。两个 ID 均列在 Claude Code 稳定和专属分组，目录上架不等于月卡覆盖或已完成调用。 [Claude 5.6 分组与接口核对](https://docs.aifast.link/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=link_api_examples&utm_content=claude56-examples-zh#claude-5-6)
+
 ## 先下载，再核对
 
 - [无密钥配置模板](../examples/claude-code/settings.template.json)：只包含 Link 地址与模型占位值。按官方配置说明合并所需字段，保留原设置；不要直接替换整个配置文件。
